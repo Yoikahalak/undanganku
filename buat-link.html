@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Link Undangan - Rifda &amp; Haikal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .tool-shell {
+      padding: 28px 18px 40px;
+      min-height: 100vh;
+    }
+    .tool-title {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .tool-sub {
+      font-size: 0.85rem;
+      color: #f7effa;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .result-card {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .guest-result-item {
+      background: var(--cream-card);
+      border: 2px solid var(--purple-primary);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 16px rgba(64, 34, 77, 0.16);
+    }
+    .guest-result-name {
+      font-weight: 700;
+      color: var(--purple-primary);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .guest-result-url {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      background: #ffffff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #dccae6;
+      margin-bottom: 10px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      flex: 1;
+      min-width: 105px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      color: #ffffff;
+      background: var(--btn-gradient);
+    }
+    .btn-wa {
+      background: linear-gradient(90deg, #25d366 0%, #128c7e 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="invitation-shell section-textured tool-shell">
+    <h1 class="tool-title">Generator Link Tamu</h1>
+    <p class="tool-sub">Buat link undangan personal &amp; pesan WhatsApp untuk setiap tamu.</p>
+
+    <div class="story-card">
+      <div class="form-group">
+        <label for="base-url">Link Utama Undangan</label>
+        <input type="url" id="base-url" value="https://yoikahalak.github.io/undanganku/" />
+      </div>
+      <div class="form-group">
+        <label for="guest-names">Daftar Nama Tamu (1 nama per baris)</label>
+        <textarea id="guest-names" rows="4" placeholder="Contoh:&#10;Bapak Budi Santoso &amp; Keluarga&#10;Siti Rahma&#10;Ahmad Fauzi"></textarea>
+      </div>
+      <button id="generate-btn" type="button" class="btn-location">Buat Link Undangan</button>
+    </div>
+
+    <div id="results" class="result-card"></div>
+  </div>
+
+  <script>
+    const baseUrlInput = document.getElementById("base-url");
+    const guestNamesInput = document.getElementById("guest-names");
+    const generateBtn = document.getElementById("generate-btn");
+    const resultsEl = document.getElementById("results");
+
+    function copyText(text, btn, defaultLabel) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      btn.textContent = "Tersalin!";
+      setTimeout(() => {
+        btn.textContent = defaultLabel;
+      }, 1800);
+    }
+
+    function buildWaMessage(name, url) {
+      return `Assalamu'alaikum Wr. Wb.\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *${name}* untuk menghadiri acara pernikahan kami:\n\n*Rifda & Haikal*\n\nSilakan buka undangan digital kami melalui tautan berikut:\n${url}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu'alaikum Wr. Wb.`;
+    }
+
+    generateBtn.addEventListener("click", () => {
+      const rawBase = baseUrlInput.value.trim().replace(/\/+$/, "") + "/";
+      const names = guestNamesInput.value
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      resultsEl.innerHTML = "";
+      if (names.length === 0) return;
+
+      names.forEach((name) => {
+        const url = `${rawBase}?to=${encodeURIComponent(name)}`;
+        const waMsg = buildWaMessage(name, url);
+        const waHref = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+
+        const card = document.createElement("div");
+        card.className = "guest-result-item";
+
+        const title = document.createElement("div");
+        title.className = "guest-result-name";
+        title.textContent = name;
+
+        const urlBox = document.createElement("div");
+        urlBox.className = "guest-result-url";
+        urlBox.textContent = url;
+
+        const btnRow = document.createElement("div");
+        btnRow.className = "btn-row";
+
+        const copyLinkBtn = document.createElement("button");
+        copyLinkBtn.type = "button";
+        copyLinkBtn.className = "btn-sm";
+        copyLinkBtn.textContent = "Salin Link";
+        copyLinkBtn.addEventListener("click", () => copyText(url, copyLinkBtn, "Salin Link"));
+
+        const copyWaBtn = document.createElement("button");
+        copyWaBtn.type = "button";
+        copyWaBtn.className = "btn-sm";
+        copyWaBtn.textContent = "Salin Pesan WA";
+        copyWaBtn.addEventListener("click", () => copyText(waMsg, copyWaBtn, "Salin Pesan WA"));
+
+        const sendWaLink = document.createElement("a");
+        sendWaLink.className = "btn-sm btn-wa";
+        sendWaLink.href = waHref;
+        sendWaLink.target = "_blank";
+        sendWaLink.rel = "noopener";
+        sendWaLink.textContent = "Kirim WA";
+
+        btnRow.appendChild(copyLinkBtn);
+        btnRow.appendChild(copyWaBtn);
+        btnRow.appendChild(sendWaLink);
+
+        card.appendChild(title);
+        card.appendChild(urlBox);
+        card.appendChild(btnRow);
+        resultsEl.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
