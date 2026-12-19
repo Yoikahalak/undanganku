@@ -1012,37 +1012,228 @@ body.locked {
   background-color: var(--footer-dark);
   color: #d8d4de;
   text-align: center;
-  padding: 16px 12px;
+  padding: 16px 12px 86px;
   font-size: 0.85rem;
 }
 
-/* ==================== FLOATING MUSIC FAB ==================== */
-.music-fab {
-  position: fixed;
-  bottom: 20px;
-  right: max(20px, calc(50% - 195px));
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  background: var(--btn-gradient);
-  color: #ffffff;
+/* ==================== CALENDAR & MAPS ==================== */
+.calendar-btn-wrap {
   display: flex;
-  align-items: center;
   justify-content: center;
-  cursor: pointer;
-  z-index: 90;
-  box-shadow: 0 4px 16px rgba(64, 34, 77, 0.4);
-  transition: transform 0.2s ease, opacity 0.3s ease;
+  margin-bottom: 18px;
 }
 
-.music-fab.hidden {
+.btn-calendar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: var(--purple-primary);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 22px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(64, 34, 77, 0.22);
+  transition: transform 0.2s ease;
+}
+
+.btn-calendar-pill:hover {
+  transform: translateY(-2px);
+}
+
+.map-card {
+  text-align: center;
+}
+
+.map-frame-wrap {
+  width: 100%;
+  height: 230px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #d5bfe3;
+  margin-bottom: 14px;
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.map-venue-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.map-venue-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* ==================== FLOATING ACTION BUTTONS & BOTTOM NAV ==================== */
+.floating-actions {
+  position: fixed;
+  bottom: 84px;
+  right: max(16px, calc(50% - 200px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 95;
+  transition: opacity 0.3s ease;
+}
+
+.floating-actions.hidden {
   opacity: 0;
   pointer-events: none;
 }
 
-.music-fab.playing {
+.fab-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: var(--btn-gradient);
+  color: #ffffff;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(64, 34, 77, 0.38);
+  transition: transform 0.2s ease;
+}
+
+.fab-circle:hover {
+  transform: scale(1.06);
+}
+
+.fab-circle.playing {
   animation: spinSlow 6s linear infinite;
+}
+
+.fab-circle.active-scroll {
+  background: linear-gradient(90deg, #5e3170 0%, #9b59b6 100%);
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 406px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid #d4bde2;
+  border-radius: 999px;
+  padding: 6px 8px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 95;
+  box-shadow: 0 8px 24px rgba(55, 28, 68, 0.28);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.bottom-nav.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 14px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-item i {
+  font-size: 1.15rem;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  color: var(--purple-primary);
+  background-color: #f3e8f8;
+}
+
+/* ==================== QR CODE MODAL ==================== */
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 16, 36, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 150;
+}
+
+.qr-modal.hidden {
+  display: none;
+}
+
+.qr-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  background: #ffffff;
+  border: 2px solid var(--purple-primary);
+  border-radius: 22px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(30, 14, 42, 0.35);
+}
+
+.qr-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.qr-modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--purple-primary);
+  margin-bottom: 4px;
+}
+
+.qr-modal-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.qr-img-wrap {
+  display: inline-block;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--lavender-soft);
+  border: 1px solid #d5bfe3;
+}
+
+.qr-img-wrap img {
+  display: block;
+  width: 180px;
+  height: 180px;
 }
 
 /* ==================== ANIMATIONS ==================== */

@@ -110,10 +110,12 @@
     }
   }
 
-  /* 3. Open Invitation & Music Toggle */
+  /* 3. Open Invitation, Music, Auto Scroll, QR & Bottom Nav */
   function initCoverAndMusic() {
     const cover = document.getElementById("cover");
     const openBtn = document.getElementById("open-invitation-btn");
+    const floatingActions = document.getElementById("floating-actions");
+    const bottomNav = document.getElementById("bottom-nav");
     const musicBtn = document.getElementById("music-toggle");
     const audio = document.getElementById("bg-music");
     let isPlaying = false;
@@ -127,7 +129,6 @@
           musicBtn?.classList.add("playing");
         })
         .catch(() => {
-          // Audio file may not exist yet or autoplay blocked
           isPlaying = false;
         });
     }
@@ -135,7 +136,8 @@
     openBtn?.addEventListener("click", () => {
       cover?.classList.add("opened");
       document.body.classList.remove("locked");
-      musicBtn?.classList.remove("hidden");
+      floatingActions?.classList.remove("hidden");
+      bottomNav?.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
       playMusic();
     });
@@ -150,6 +152,77 @@
         playMusic();
       }
     });
+
+    // Auto Scroll
+    const autoScrollBtn = document.getElementById("autoscroll-toggle");
+    let scrollTimer = null;
+
+    function stopAutoScroll() {
+      if (scrollTimer) {
+        clearInterval(scrollTimer);
+        scrollTimer = null;
+      }
+      autoScrollBtn?.classList.remove("active-scroll");
+      if (autoScrollBtn) {
+        autoScrollBtn.innerHTML = '<i class="bx bx-play"></i>';
+      }
+    }
+
+    autoScrollBtn?.addEventListener("click", () => {
+      if (scrollTimer) {
+        stopAutoScroll();
+      } else {
+        autoScrollBtn.classList.add("active-scroll");
+        autoScrollBtn.innerHTML = '<i class="bx bx-pause"></i>';
+        scrollTimer = setInterval(() => {
+          if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
+            stopAutoScroll();
+          } else {
+            window.scrollBy(0, 1);
+          }
+        }, 25);
+      }
+    });
+
+    // QR Code Modal
+    const qrBtn = document.getElementById("qr-toggle");
+    const qrModal = document.getElementById("qr-modal");
+    const qrClose = document.getElementById("qr-close");
+    const qrImage = document.getElementById("qr-image");
+
+    qrBtn?.addEventListener("click", () => {
+      if (qrImage) {
+        const currentUrl = encodeURIComponent(window.location.href);
+        qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${currentUrl}`;
+      }
+      qrModal?.classList.remove("hidden");
+    });
+
+    qrClose?.addEventListener("click", () => qrModal?.classList.add("hidden"));
+    qrModal?.addEventListener("click", (e) => {
+      if (e.target === qrModal) qrModal.classList.add("hidden");
+    });
+
+    // Bottom Nav Active Sync on Scroll
+    const navLinks = document.querySelectorAll("#bottom-nav .nav-item");
+    window.addEventListener(
+      "scroll",
+      () => {
+        const scrollPos = window.scrollY + 180;
+        navLinks.forEach((link) => {
+          const targetId = link.getAttribute("data-target");
+          const sec = targetId ? document.getElementById(targetId) : null;
+          if (!sec) return;
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            navLinks.forEach((l) => l.classList.remove("active"));
+            link.classList.add("active");
+          }
+        });
+      },
+      { passive: true }
+    );
   }
 
   /* 4. Live Countdown Timer */
@@ -243,7 +316,7 @@
 
         const badgeEl = document.createElement("span");
         badgeEl.className = "wish-badge";
-        badgeEl.textContent = w.status;
+        badgeEl.textContent = w.guests ? `${w.status} (${w.guests})` : w.status;
 
         const msgEl = document.createElement("p");
         msgEl.className = "wish-msg";
@@ -261,16 +334,18 @@
       e.preventDefault();
       const nameInput = document.getElementById("rsvp-name");
       const statusInput = document.getElementById("rsvp-status");
+      const guestsInput = document.getElementById("rsvp-guests");
       const msgInput = document.getElementById("rsvp-message");
 
       const name = nameInput?.value.trim();
       const status = statusInput?.value || "Hadir";
+      const guests = guestsInput?.value || "1 Orang";
       const message = msgInput?.value.trim();
 
       if (!name || !message) return;
 
       const wishes = getWishes();
-      wishes.unshift({ name, status, message });
+      wishes.unshift({ name, status, guests, message });
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
       } catch {

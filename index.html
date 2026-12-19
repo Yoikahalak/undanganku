@@ -12,6 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -202,7 +203,7 @@
     <main id="main-content" class="main-content">
 
       <!-- SECTION 1: MONOGRAM & QS AR-RUM : 21 -->
-      <section class="section-textured reveal">
+      <section id="salam" class="section-textured reveal">
         <div class="card-rounded-white quote-card">
           <!-- Faint palace watermark -->
           <svg class="card-palace-watermark" viewBox="0 0 400 320" aria-hidden="true">
@@ -280,7 +281,7 @@
       </section>
 
       <!-- SECTION 2: MEMPELAI (WE ARE GETTING MARRIED) -->
-      <section class="section-textured reveal">
+      <section id="mempelai" class="section-textured reveal">
         <div class="arch-card-wrapper">
           <!-- Top Hanging Wisteria -->
           <div class="arch-wisteria-left" aria-hidden="true">
@@ -429,7 +430,7 @@
       </section>
 
       <!-- SECTION 3: SAVE THE DATE & ACARA -->
-      <section class="section-textured reveal">
+      <section id="acara" class="section-textured reveal">
         <h2 class="section-title-white">SAVE THE DATE</h2>
 
         <!-- Countdown Timer -->
@@ -450,6 +451,18 @@
             <span class="cd-num" id="cd-seconds">00</span>
             <span class="cd-label">Detik</span>
           </div>
+        </div>
+
+        <div class="calendar-btn-wrap">
+          <a
+            class="btn-calendar-pill"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Rifda+%26+Haikal&dates=20270327T000000Z/20270327T080000Z&details=Undangan+Pernikahan+Rifda+%26+Haikal&location=Jl.+Pandean+RT+01+RW+06+Desa+Pandean+Kec.+Rembang"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="bx bx-calendar-plus"></i>
+            <span>Simpan Tanggal</span>
+          </a>
         </div>
 
         <p class="section-subtitle-white">
@@ -483,7 +496,7 @@
               <p class="event-address" id="akad-address">
                 Jalan Pandean No. 5, Gunung Putri, Citeureup, Bogor, Jawa Barat
               </p>
-              <a id="akad-map" href="https://maps.google.com" target="_blank" rel="noopener" class="btn-location">
+              <a id="akad-map" href="https://maps.app.goo.gl/svtsDNsUuuWR6fuA9" target="_blank" rel="noopener" class="btn-location">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
@@ -517,7 +530,7 @@
               <p class="event-address" id="resepsi-address">
                 Jalan Pandean No. 5, Gunung Putri, Citeureup, Bogor, Jawa Barat
               </p>
-              <a id="resepsi-map" href="https://maps.google.com" target="_blank" rel="noopener" class="btn-location">
+              <a id="resepsi-map" href="https://maps.app.goo.gl/svtsDNsUuuWR6fuA9" target="_blank" rel="noopener" class="btn-location">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
@@ -532,8 +545,30 @@
         </div>
       </section>
 
+      <!-- SECTION 3B: PETA LOKASI (GOOGLE MAPS) -->
+      <section id="maps" class="section-textured reveal">
+        <h2 class="section-title-white">PETA LOKASI</h2>
+        <div class="story-card map-card">
+          <div class="map-frame-wrap">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3956.8!2d112.8182821!3d-7.6115982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!1s0x0%3A0x0!5e0!3m2!1sid!2sid"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Peta Lokasi Pernikahan"
+            ></iframe>
+          </div>
+          <p class="map-venue-title">Jl. Pandean RT 01 RW 06</p>
+          <p class="map-venue-sub">Desa Pandean, Kecamatan Rembang</p>
+          <a class="btn-location" href="https://maps.app.goo.gl/svtsDNsUuuWR6fuA9" target="_blank" rel="noopener">
+            <i class="bx bx-current-location"></i>
+            <span>Petunjuk Ke Lokasi</span>
+          </a>
+        </div>
+      </section>
+
       <!-- SECTION 4: LOVE STORY -->
-      <section class="section-textured section-lovestory reveal">
+      <section id="story" class="section-textured section-lovestory reveal">
         <div class="lovestory-top-photo">
           <img id="story-top-photo" src="assets/images/story-top.jpg"
             onerror="this.onerror=null;this.src='assets/images/couple-placeholder.svg';" alt="Foto Love Story" />
@@ -548,7 +583,7 @@
       </section>
 
       <!-- SECTION 5: WEDDING GIFT / AMPLOP DIGITAL -->
-      <section class="section-textured reveal">
+      <section id="gift" class="section-textured reveal">
         <h2 class="section-title-white">WEDDING GIFT</h2>
         <p class="section-subtitle-white">
           Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda
@@ -561,7 +596,7 @@
       </section>
 
       <!-- SECTION 6: RSVP & UCAPAN DOA -->
-      <section class="section-textured reveal">
+      <section id="rsvp" class="section-textured reveal">
         <h2 class="section-title-white">UCAPAN &amp; RSVP</h2>
         <p class="section-subtitle-white">
           Konfirmasi kehadiran dan berikan doa restu terbaik untuk kedua mempelai.
@@ -577,6 +612,17 @@
             <select id="rsvp-status">
               <option value="Hadir">InsyaAllah Hadir</option>
               <option value="Tidak Hadir">Maaf, Belum Bisa Hadir</option>
+              <option value="Masih Ragu">Masih Ragu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rsvp-guests">Jumlah Tamu</label>
+            <select id="rsvp-guests">
+              <option value="1 Orang">1 Orang</option>
+              <option value="2 Orang">2 Orang</option>
+              <option value="3 Orang">3 Orang</option>
+              <option value="4 Orang">4 Orang</option>
+              <option value="5 Orang">5 Orang</option>
             </select>
           </div>
           <div class="form-group">
@@ -591,8 +637,8 @@
         </div>
       </section>
 
-      <!-- SECTION 6: CLOSING & FOOTER -->
-      <section class="closing-section reveal">
+      <!-- SECTION 7: CLOSING & FOOTER -->
+      <section id="closing" class="closing-section reveal">
         <div class="closing-photo-wrap">
           <img id="closing-photo" src="assets/images/closing.jpg"
             onerror="this.onerror=null;this.src='assets/images/couple-placeholder.svg';" alt="Closing Portrait" />
@@ -613,12 +659,41 @@
 
     </main>
 
-    <!-- Floating Music Button -->
-    <button id="music-toggle" class="music-fab hidden" type="button" aria-label="Putar atau jeda musik">
-      <svg id="music-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
-      </svg>
-    </button>
+    <!-- Floating Action Buttons (QR, Musik, Auto-Scroll) -->
+    <div id="floating-actions" class="floating-actions hidden">
+      <button id="qr-toggle" class="fab-circle" type="button" title="QR Code Undangan" aria-label="QR Code Undangan">
+        <i class="bx bx-qr"></i>
+      </button>
+      <button id="music-toggle" class="fab-circle" type="button" title="Putar atau Jeda Musik" aria-label="Putar atau jeda musik">
+        <i class="bx bx-music"></i>
+      </button>
+      <button id="autoscroll-toggle" class="fab-circle" type="button" title="Auto Scroll" aria-label="Auto Scroll">
+        <i class="bx bx-play"></i>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Navigasi Undangan">
+      <a href="#salam" class="nav-item active" data-target="salam"><i class="bx bx-book-heart"></i><span>Salam</span></a>
+      <a href="#mempelai" class="nav-item" data-target="mempelai"><i class="bx bx-heart"></i><span>Mempelai</span></a>
+      <a href="#acara" class="nav-item" data-target="acara"><i class="bx bx-calendar"></i><span>Acara</span></a>
+      <a href="#maps" class="nav-item" data-target="maps"><i class="bx bx-map"></i><span>Lokasi</span></a>
+      <a href="#gift" class="nav-item" data-target="gift"><i class="bx bx-gift"></i><span>Hadiah</span></a>
+      <a href="#rsvp" class="nav-item" data-target="rsvp"><i class="bx bx-message-dots"></i><span>RSVP</span></a>
+    </nav>
+
+    <!-- QR Code Modal -->
+    <div id="qr-modal" class="qr-modal hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+      <div class="qr-modal-card">
+        <button id="qr-close" class="qr-close-btn" type="button" aria-label="Tutup QR Code">&times;</button>
+        <h3 id="qr-modal-title" class="qr-modal-title">QR Code Undangan</h3>
+        <p class="qr-modal-sub">Scan untuk membuka undangan ini di perangkat lain</p>
+        <div class="qr-img-wrap">
+          <img id="qr-image" src="" alt="QR Code Undangan" />
+        </div>
+      </div>
+    </div>
+
     <audio id="bg-music" loop preload="none"></audio>
 
   </div>
