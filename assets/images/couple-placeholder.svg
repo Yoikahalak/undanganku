@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3eaf7"/>
+      <stop offset="100%" stop-color="#d8c1e3"/>
+    </linearGradient>
+    <linearGradient id="dressGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a790be"/>
+      <stop offset="100%" stop-color="#7c5d99"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd2df"/>
+      <stop offset="100%" stop-color="#9ca6ba"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bgGrad)"/>
+  <!-- Soft floral arch backdrop -->
+  <circle cx="90" cy="180" r="65" fill="#e5cde9" opacity="0.7"/>
+  <circle cx="310" cy="190" r="70" fill="#d9c2e8" opacity="0.7"/>
+  <circle cx="200" cy="120" r="85" fill="#f7eefb" opacity="0.8"/>
+  <circle cx="70" cy="250" r="40" fill="#f3c6d8" opacity="0.6"/>
+  <circle cx="330" cy="260" r="45" fill="#c7d8f0" opacity="0.6"/>
+
+  <!-- Groom -->
+  <g transform="translate(155, 85)">
+    <path d="M40 165 C20 175 10 220 10 415 L155 415 L155 215 C155 180 130 165 105 160 Z" fill="url(#suitGrad)"/>
+    <path d="M62 162 L85 215 L108 162 Z" fill="#ffffff"/>
+    <ellipse cx="84" cy="110" rx="34" ry="42" fill="#f2cbb2"/>
+    <path d="M48 102 C48 68 120 62 120 102 C115 80 55 80 48 102 Z" fill="#2b2630"/>
+    <circle cx="72" cy="108" r="3" fill="#2b2630"/>
+    <circle cx="96" cy="108" r="3" fill="#2b2630"/>
+    <path d="M76 126 Q84 133 92 126" stroke="#b97b68" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bride -->
+  <g transform="translate(55, 115)">
+    <path d="M10 385 L155 385 C150 250 130 180 100 165 C75 165 40 200 20 300 Z" fill="url(#dressGrad)"/>
+    <!-- Hijab & Head -->
+    <path d="M52 105 C52 55 122 55 122 105 C128 145 142 185 110 198 C80 208 42 185 45 140 Z" fill="#b49ec9"/>
+    <ellipse cx="86" cy="108" rx="28" ry="35" fill="#f6d5be"/>
+    <circle cx="76" cy="107" r="2.8" fill="#2b2630"/>
+    <circle cx="97" cy="107" r="2.8" fill="#2b2630"/>
+    <path d="M79 123 Q86 129 94 123" stroke="#c77d70" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <!-- Tiara -->
+    <path d="M68 72 L76 62 L86 70 L96 62 L104 72 Z" fill="#ffffff" opacity="0.9"/>
+    <!-- Bouquet -->
+    <circle cx="118" cy="245" r="26" fill="#f7d1dc"/>
+    <circle cx="105" cy="235" r="14" fill="#f9e2b3"/>
+    <circle cx="130" cy="238" r="15" fill="#d9b6e6"/>
+    <circle cx="118" cy="255" r="12" fill="#f09db5"/>
+  </g>
+</svg>
