@@ -655,6 +655,10 @@ body.locked {
   object-fit: cover;
 }
 
+#resepsi-photo {
+  object-position: center 44%;
+}
+
 .event-details {
   padding: 18px 16px 20px;
 }
