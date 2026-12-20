@@ -477,6 +477,14 @@ body.locked {
   object-fit: cover;
 }
 
+#bride-photo {
+  object-position: 73% 38%;
+}
+
+#groom-photo {
+  object-position: 25% 35%;
+}
+
 .floral-side-left {
   position: absolute;
   left: -6px;
@@ -963,6 +971,7 @@ body.locked {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 38%;
 }
 
 .closing-gradient-overlay {

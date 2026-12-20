@@ -51,7 +51,7 @@ const WEDDING_CONFIG = {
       time: "08.00 - 10.00 WIB",
       venue: "Auditorium Masjid Agung",
       address: "Jalan Raya Bojongsari No. 5, Gunung Putri, Citeureup, Bogor, Jawa Barat",
-      mapUrl: "https://maps.google.com/?q=Bogor+Jawa+Barat",
+      mapUrl: "https://maps.app.goo.gl/pS9HZFmyUy6RcLyL9",
       photo: "assets/images/akad.jpg",
     },
     resepsi: {
@@ -62,7 +62,7 @@ const WEDDING_CONFIG = {
       time: "11.00 - 14.00 WIB",
       venue: "Auditorium Masjid Agung",
       address: "Jalan Raya Bojongsari No. 5, Gunung Putri, Citeureup, Bogor, Jawa Barat",
-      mapUrl: "https://maps.google.com/?q=Bogor+Jawa+Barat",
+      mapUrl: "https://maps.app.goo.gl/pS9HZFmyUy6RcLyL9",
       photo: "assets/images/resepsi.jpg",
     },
   },
